@@ -1,0 +1,46 @@
+[project]
+name = "cluster"
+version = "1.0.0"
+description = "Utility for configuring k8s clusters"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.10"
+authors = [
+    { name = "Stirlingbridge", email = "info@stirlingbridge.website" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "click==8.1.7",
+    "python-digitalocean==1.17.0",
+    "ruamel.yaml>=0.17.32",
+    "kubernetes>=28.1.0",
+]
+
+[project.scripts]
+cluster = "cluster.main:main"
+
+[project.urls]
+Homepage = "https://github.com/stirlingbridge/cluster"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+]
+
+[tool.ruff]
+line-length = 132
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "C90"]
+ignore = ["E203"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 25

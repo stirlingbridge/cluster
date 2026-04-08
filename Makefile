@@ -1,12 +1,10 @@
 # Setup dev environment
 dev:
-	@echo Please run this command: source scripts/dev-setup.sh
+	uv sync
 
-build:  ./build/cluster
-
-./build/machine:
+build:
 	./sh/build-package.sh
 
 lint:
-	flake8
-
+	uv run ruff check cluster/
+	uv run ruff format --check cluster/
