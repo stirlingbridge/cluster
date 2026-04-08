@@ -1,5 +1,3 @@
-
-
 from pathlib import Path
 
 from cluster.types import Config
