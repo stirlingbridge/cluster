@@ -1,2 +1,5 @@
+#!/bin/bash
+set -e
 mkdir -p ./build
-shiv -c cluster -o build/cluster .
+./sh/make-release-tag.sh > ./cluster/version.txt
+uvx shiv -c cluster -o build/cluster .
