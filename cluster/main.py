@@ -8,7 +8,7 @@ from cluster.log import output
 from cluster.types import CliOptions, MainCmdCtx
 from cluster.subcommands import status, install_dns
 
-CLICK_CONTEXT_SETTINGS = dict(help_option_names=['-h', '--help'])
+CLICK_CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
 @click.group(context_settings=CLICK_CONTEXT_SETTINGS)

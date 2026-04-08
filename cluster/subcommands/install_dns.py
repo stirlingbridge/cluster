@@ -1,4 +1,3 @@
-
 import click
 
 from cluster.types import MainCmdCtx
@@ -16,4 +15,3 @@ def command(context, do_token, target_zone):
     # Read the external-dns object definition YAML into memory
     # Replace the template strings with our argumnents
     # Send the YAML to k8s
-

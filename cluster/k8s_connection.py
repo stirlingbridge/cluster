@@ -1,11 +1,9 @@
-
 from kubernetes import client, config
 
 from cluster.types import Config
 
 
 class Connection:
-
     apps: client.AppsV1Api
     core: client.CoreV1Api
     networking: client.NetworkingV1Api

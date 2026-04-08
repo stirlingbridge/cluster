@@ -1,4 +1,3 @@
-
 import base64
 import click
 import json
@@ -19,11 +18,12 @@ def command(context):
     print("Nodes:")
     for node in nodes:
         print(
-              f"{node.metadata.uid} "
-              f"{node.metadata.name} "
-              f"{node.status.node_info.kubelet_version} "
-              f"{node.metadata.labels['node.kubernetes.io/instance-type']} "
-              f"{node.metadata.labels['beta.kubernetes.io/arch']}")
+            f"{node.metadata.uid} "
+            f"{node.metadata.name} "
+            f"{node.status.node_info.kubelet_version} "
+            f"{node.metadata.labels['node.kubernetes.io/instance-type']} "
+            f"{node.metadata.labels['beta.kubernetes.io/arch']}"
+        )
     print("\nServices:")
     list_services_response = connection.core.list_service_for_all_namespaces()
     services = list_services_response.items
@@ -60,10 +60,10 @@ def command(context):
     for secret in secrets:
         if secret.type == "kubernetes.io/dockerconfigjson":
             print(f"{secret.metadata.name}: ", end="")
-            docker_config_encoded = secret.data['.dockerconfigjson']
+            docker_config_encoded = secret.data[".dockerconfigjson"]
             docker_config_decoded_json = base64.b64decode(docker_config_encoded).decode("ascii")
             docker_config = json.loads(docker_config_decoded_json)
-            auths = docker_config['auths']
+            auths = docker_config["auths"]
             for auth in auths:
                 print(f"{auth}")
 
